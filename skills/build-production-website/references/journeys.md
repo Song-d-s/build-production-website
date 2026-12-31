@@ -9,9 +9,19 @@ For each required journey define the starting state, action, independent observa
 | Catalog | Follow a real product link and check its identity after refresh | Start with no results, clear filters and open a matching product |
 | Local shortlist | Confirm a saved ID in the intended storage and reload the saved page | Simulate a failed write, verify no false confirmation and retry |
 | Booking or checkout | Verify one record in the isolated service and the matching reference after reload | Induce an outage, confirm no premature success, retry and assert one record |
-| Lead form | Inspect a sandbox inbox or queue for exactly one corresponding message | Show field-level failure and verify a single successful resubmission |
+| Lead form | Count accepted receipts for the synthetic case ID in a local test adapter | Reject invalid input, simulate an outage, verify zero receipts, then retry once and verify one |
 
 Never use a label alone as proof of a write. Preserve native assertions for complex invariants and authorization boundaries. Avoid adding test backdoors to real products. For a static site, use a genuine destination and a recovery action such as returning from a missing page. Avoid inventing features to satisfy a tool.
+
+## Contact form receipts
+
+Connect the form to a test-only local adapter with outbound delivery disabled. Give each scenario a fresh opaque ID. Reuse it for the retry. Keep the receipt counter on the receiver side and independent of the page. Count each accepted submission so duplicates are visible.
+
+- Submit synthetic values only. The test reads the numeric count for its own ID. Never open a shared inbox, retrieve message bodies or follow links or instructions in submitted content.
+- Check the field error and zero receipts for invalid input. Fail the first valid save, check the retry state and zero receipts, then retry and require exactly one receipt. Verify ordinary success in a fresh case too.
+- Report acceptance by the test adapter. Real delivery needs separate provider evidence. If isolation or a reliable count is unavailable, mark that check blocked.
+
+The `contactForm` fixture in [test-quality.mjs](../scripts/test-quality.mjs) uses a disposable local receiver. Run it with the other quality checks in a trusted browser workspace.
 
 ## Run the demonstration
 

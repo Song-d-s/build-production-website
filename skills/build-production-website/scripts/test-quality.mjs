@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 // Run in a trusted audit workspace. All sites and records used here are temporary.
 import assert from 'node:assert/strict'
+import { randomUUID } from 'node:crypto'
 import { once } from 'node:events'
 import { mkdtemp, writeFile, rm } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { runJourneys } from './check-journeys.mjs'
 import { auditQuality } from './audit-quality.mjs'
 import { evaluateLimits, measureBuild, validateLimits } from './quality-metrics.mjs'
 import { scoreRelease } from './score-release.mjs'
@@ -130,6 +132,97 @@ function release(audit) {
   checks.push('Duplicate requirement rejected')
 }
 
+// A disposable receiver counts acceptances by case ID. It never stores a message.
+async function contactForm() {
+  const counts = new Map()
+  const refuseOnce = new Set()
+  const form = (id, status) =>
+    '<!doctype html><html lang="en"><title>Contact</title><main>' +
+    '<form method="post" action="/contact/' +
+    id +
+    '">' +
+    '<label>Message <textarea name="message" required></textarea></label>' +
+    '<button>Submit</button></form><p role="status">' +
+    status +
+    '</p></main></html>'
+  const server = createServer((req, res) => {
+    res.setHeader('Content-Type', 'text/html; charset=utf-8')
+    if (req.method === 'GET' && req.url === '/contact') {
+      const id = randomUUID()
+      counts.set(id, 0)
+      return res.end(form(id, 'Ready'))
+    }
+    const id = req.url.slice('/contact/'.length)
+    if (req.method !== 'POST' || !req.url.startsWith('/contact/') || !counts.has(id))
+      return res.writeHead(404).end()
+    req.resume()
+    if (refuseOnce.delete(id)) {
+      return res.writeHead(503).end(form(id, 'Retry'))
+    }
+    counts.set(id, counts.get(id) + 1)
+    res.end(form(id, 'Accepted'))
+  })
+  server.listen(0, '127.0.0.1')
+  await once(server, 'listening')
+  try {
+    const submit = async (page, retry) => {
+      const action = await page.locator('form').getAttribute('action')
+      const id = action.split('/').at(-1)
+      const button = page.getByRole('button')
+      const message = page.getByLabel('Message')
+      const observed = {}
+      if (retry) {
+        await button.click()
+        observed.invalid = await message.evaluate((el) => el.validity.valueMissing)
+        observed.afterInvalid = counts.get(id)
+        refuseOnce.add(id)
+        await message.fill('Synthetic example')
+        await button.click()
+        await page.getByText('Retry', { exact: true }).waitFor()
+        observed.beforeRetry = counts.get(id)
+      }
+      await message.fill('Synthetic example')
+      await button.click()
+      await page.getByText('Accepted', { exact: true }).waitFor()
+      return { ...observed, receipts: counts.get(id) }
+    }
+    const plan = [
+      {
+        id: 'contact',
+        route: '/contact',
+        success: { receipts: 1 },
+        recovery: { invalid: true, afterInvalid: 0, beforeRetry: 0, receipts: 1 },
+      },
+    ]
+    const tests = {
+      contact: {
+        success: ({ page }) => submit(page, false),
+        recovery: ({ page }) => submit(page, true),
+      },
+    }
+    const report = await runJourneys({
+      origin: 'http://127.0.0.1:' + server.address().port,
+      revision: 'local-form',
+      plan,
+      tests,
+    })
+    check('Invalid and failed forms leave no receipts before retry', report.passed === 2)
+    check(
+      'Each form case recorded once',
+      counts.size === 2 && [...counts.values()].every((n) => n === 1),
+    )
+    const output = JSON.stringify(report)
+    check(
+      'Receipt IDs and form text omitted',
+      !output.includes('Synthetic example') &&
+        [...counts.keys()].every((id) => !output.includes(id)),
+    )
+  } finally {
+    server.close()
+    server.closeAllConnections()
+  }
+}
+
 async function browserCases() {
   const server = createServer((req, res) => {
     if (req.url === '/favicon.ico') return res.writeHead(204).end()
@@ -190,6 +283,7 @@ async function browserCases() {
 try {
   await budgets()
   await browserCases()
+  await contactForm()
   console.log(JSON.stringify({ status: 'passed', passed: checks.length, checks }, null, 2))
 } catch (error) {
   console.error(

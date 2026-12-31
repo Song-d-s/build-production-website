@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Find the [skill on skills.sh](https://skills.sh/imdyusuf/build-production-website/build-production-website) and [preview the repository from the CLI](docs/install.md#find-the-skill-on-skillssh) before installing.
+- Verify contact forms with isolated receipt counts and keep submissions out of agent instructions and reports. Separate website release permission from infrastructure access.
 - Choose Codex, Claude Code or Cursor in the [installation guide](docs/install.md) or on the [website](https://imdyusuf.github.io/build-production-website/#install).
 - Install a reviewed checkout with `node tools/install.mjs "../my-site" --agent claude-code`. The original command still defaults to Codex.
 - Run `npm run test:agents` to verify both installers in temporary projects and check that existing copies are preserved.

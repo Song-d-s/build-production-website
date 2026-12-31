@@ -6,7 +6,7 @@ Use only the sections required by the product. Keep content sites simple. For ea
 
 | Flow | Implement | Verify |
 | --- | --- | --- |
-| Contact or newsletter | Validate on the server, limit abusive submissions, persist or forward to a configured destination | Invalid and duplicate attempts, destination receipt in a sandbox, service outage and retry |
+| Contact or newsletter | Validate on the server, limit abusive submissions, persist or forward to a configured destination | Invalid and duplicate attempts, [isolated receipt counts](journeys.md#contact-form-receipts), service outage and retry |
 | Authentication | Use an established provider or library, session lifecycle, logout, safe redirects and server checks on reads and writes | Signed-out, wrong role, expired session, sign-out and successful return |
 | Booking or inventory | Check availability on the server, reserve atomically and store a durable reference | Two attempts at the last slot, refresh, cancellation and timezone boundary |
 | Checkout | Keep prices and totals authoritative on the server, use provider checkout, verify provider events with official tools, handle repeated events safely | Sandbox success, decline, cancellation, delayed confirmation and duplicate notification |

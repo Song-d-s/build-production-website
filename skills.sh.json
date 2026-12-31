@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Frontend development",
+      "description": "Build a JavaScript or TypeScript website from a brief, then use Playwright to check what visitors can save, recover and reopen.",
+      "skills": ["build-production-website"]
+    }
+  ]
+}

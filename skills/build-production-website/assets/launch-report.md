@@ -57,7 +57,8 @@ List every required ID from the original scope. Mark missing or stale results as
 
 - **Local setup** [Runtime, install, run and preview commands]
 - **Configuration** [Names only, separate public and secret settings]
-- **Publish** [Build command, output or entry point, host settings and authorization status]
+- **Artifact** [Build command, output or entry point and tested revision]
+- **Release scope** [Site, environment, target, explicit authorization and any automatic publishing trigger]
 - **Verify** [Smoke checks and monitoring]
 - **Roll back** [Known good release and data compatibility]
 

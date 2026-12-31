@@ -27,6 +27,23 @@ const meta = parse((await text(join(skill, 'SKILL.md'))).split(/^---\s*$/m)[1])
 assert.equal(meta.name, basename(skill))
 assert.ok(meta.description.length > 0 && meta.description.length <= 1024)
 assert.equal(meta.license, 'MIT')
+
+// Keep the public directory entry aligned with the skill the CLI installs.
+const listing = JSON.parse(await text('skills.sh.json'))
+assert.equal(listing.$schema, 'https://skills.sh/schemas/skills.sh.schema.json')
+assert.match(meta.name, /^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+assert.ok(!['true', '1'].includes(String(meta.metadata?.internal).trim().toLowerCase()))
+assert.ok(!listing.hidden?.includes(meta.name) && !Object.hasOwn(listing.redirects ?? {}, meta.name))
+assert.deepEqual(listing.groupings.flatMap((group) => group.skills), [meta.name])
+for (const group of listing.groupings) {
+  assert.ok(group.title.trim() && group.title.length <= 120)
+  assert.ok(group.description.trim() && group.description.length <= 500)
+}
+const directory = 'https://skills.sh/imdyusuf/build-production-website/' + meta.name
+for (const guide of ['README.md', 'docs/install.md']) {
+  assert.ok((await text(guide)).includes(directory), 'Missing skills.sh link in ' + guide)
+}
+
 assert.equal(await text(join(skill, 'LICENSE')), await text('LICENSE'))
 const manifest = parse(await text(join(skill, 'agents/openai.yaml')))
 assert.ok(manifest.interface.default_prompt.includes('$' + meta.name))

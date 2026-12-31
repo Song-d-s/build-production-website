@@ -1,5 +1,16 @@
 # Installation and updates
 
+## Find the skill on skills.sh
+
+[Read the listing and provider audits](https://skills.sh/imdyusuf/build-production-website/build-production-website). To check the publisher and preview the available skills from a terminal, run these commands. Neither command adds the skill to your project.
+
+```sh
+npx skills find build-production-website --owner imdyusuf
+npx skills add imdyusuf/build-production-website --list
+```
+
+Look for `imdyusuf/build-production-website@build-production-website`. Compare the [source](../skills/build-production-website/SKILL.md) with the [trust boundaries](../SECURITY.md#trust-boundaries) before installing. Review any CLI warnings and the revision covered by an audit. The registry may show an older snapshot.
+
 ## Quick install
 
 In a terminal at the root of your site, run the command for your agent with Node.js 24, npm and Git. Review the source and any prompts before installing. Each command uses the [skills CLI](https://github.com/vercel-labs/skills) to fetch the default branch and records the installation in `skills-lock.json`.

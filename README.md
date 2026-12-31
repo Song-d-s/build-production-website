@@ -1,12 +1,15 @@
 # Build Production Website
 
+[![Site checks](https://github.com/imdyusuf/build-production-website/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/imdyusuf/build-production-website/actions/workflows/ci.yml)
+[![Install count on skills.sh](https://skills.sh/b/imdyusuf/build-production-website)](https://skills.sh/imdyusuf/build-production-website)
+
 [Website](https://imdyusuf.github.io/build-production-website/) · [Try the demo](https://imdyusuf.github.io/build-production-website/#demo) · [Showcases](showcases/README.md) · [Installation guide](docs/install.md) · [Benchmarks](docs/benchmarks.md) · [Contribute](CONTRIBUTING.md) · [Release notes](CHANGELOG.md)
 
-An open-source agent skill that takes a JavaScript or TypeScript site from a brief to a tested build. It checks whether each critical action worked and whether the visitor can recover from a failure.
+Build a responsive JavaScript or TypeScript website with **Codex, Claude Code or Cursor**. This open-source frontend skill takes a brief through design, implementation and Playwright tests. It checks whether a booking survives a reload and whether a failed submission can be retried without creating a duplicate.
 
 ## Install the skill
 
-Choose **one** command and run it in your project folder with Node.js 24, npm and Git. You can also [copy the command and starter prompt for your agent](https://imdyusuf.github.io/build-production-website/#install).
+[Inspect the skill and audits on skills.sh](https://skills.sh/imdyusuf/build-production-website/build-production-website) or [copy a starter prompt](https://imdyusuf.github.io/build-production-website/#install). Choose one command and run it in your project with Node.js 24, npm and Git.
 
 **Codex**
 
@@ -84,11 +87,11 @@ These are local demonstrations. Reservations live in memory until the server res
 
 | Command | Coverage |
 | --- | --- |
-| `npm run check` | Skill metadata, local links, syntax, copy rules, workflow settings and an isolated installation |
+| `npm run check` | Skill metadata, skills.sh listing configuration, local links, syntax, copy rules, workflow settings and an isolated installation |
 | `npm run test:agents` | Project installs for Codex, Claude Code and Cursor, file comparisons, stack detection, removal and overwrite protection |
 | `npm run benchmark` | Both sites at 390 and 1440 CSS pixels, four rendering comparisons, eight journey scenarios and a last-seat race |
 | `npm run audit:examples` | The benchmark plus an interaction audit and three mobile Lighthouse loads per site |
-| `npm test` | Package checks, 9 installation tests, 51 framework and quality tests, the booking proof and the benchmark |
+| `npm test` | Package checks, 9 installation tests, 54 framework and quality tests, the booking proof and the benchmark |
 
 See [benchmark protocol](docs/benchmarks.md) for expected results and limitations. Browser checks run in a trusted test workspace. Use `CHROMIUM_PATH` to point to a compatible installed Chromium if necessary.
 
