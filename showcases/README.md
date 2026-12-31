@@ -9,6 +9,8 @@ These are independent TypeScript sites. Each starts from a short brief and inclu
 | ![Class schedule on a phone](screens/studio-phone.webp) | ![Object grid on a phone](screens/objects-phone.webp) | ![Project overview on a phone](screens/desk-phone.webp) |
 | [Desktop view](screens/studio.webp) | [Desktop view](screens/objects.webp) | [Desktop view](screens/desk.webp) |
 
+The briefs use Codex syntax. In Claude Code or Cursor, [select the skill from the slash menu](../docs/install.md#quick-install), then paste the text after `Use $build-production-website to`.
+
 ## Alba Studio
 
 [Open workshop](https://imdyusuf.github.io/build-production-website/showcases/studio/) · [Next.js page](studio/pages/index.tsx) · [Storage adapter](records.ts)

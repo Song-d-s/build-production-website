@@ -6,17 +6,31 @@ An open-source agent skill that takes a JavaScript or TypeScript site from a bri
 
 ## Install the skill
 
-Run this in your project folder with Node.js 24, npm and Git.
+Choose **one** command and run it in your project folder with Node.js 24, npm and Git. You can also [copy the command and starter prompt for your agent](https://imdyusuf.github.io/build-production-website/#install).
+
+**Codex**
 
 ```sh
 npx skills add imdyusuf/build-production-website --skill build-production-website -a codex
 ```
 
-Start a new Codex session in that folder and try this prompt.
+**Claude Code**
 
-> Use $build-production-website to build a print workshop site in TypeScript. Show the schedule without JavaScript. Let visitors reserve a seat, recover if the class fills up and find their confirmation after refresh. Test mobile and keyboard use. Show me what still blocks launch. Do not publish.
+```sh
+npx skills add imdyusuf/build-production-website --skill build-production-website -a claude-code
+```
 
-See the [installation guide](docs/install.md) for the pinned release, other agents and browser test setup.
+**Cursor**
+
+```sh
+npx skills add imdyusuf/build-production-website --skill build-production-website -a cursor
+```
+
+Start a new chat in the same project. Mention `$build-production-website` in Codex or select `/build-production-website` in Claude Code or Cursor. Then add this brief.
+
+> Build a print workshop site in TypeScript. Show the schedule without JavaScript. Let visitors reserve a seat, recover if the class fills up and find their confirmation after refresh. Test mobile and keyboard use. Show me what still blocks launch. Do not publish.
+
+See the [installation guide](docs/install.md) for project paths, discovery checks, the pinned release and browser setup.
 
 ## Did the booking stick?
 
@@ -71,9 +85,10 @@ These are local demonstrations. Reservations live in memory until the server res
 | Command | Coverage |
 | --- | --- |
 | `npm run check` | Skill metadata, local links, syntax, copy rules, workflow settings and an isolated installation |
+| `npm run test:agents` | Project installs for Codex, Claude Code and Cursor, file comparisons, stack detection, removal and overwrite protection |
 | `npm run benchmark` | Both sites at 390 and 1440 CSS pixels, four rendering comparisons, eight journey scenarios and a last-seat race |
 | `npm run audit:examples` | The benchmark plus an interaction audit and three mobile Lighthouse loads per site |
-| `npm test` | Package checks, 51 regression tests, the booking proof and the benchmark |
+| `npm test` | Package checks, 9 installation tests, 51 framework and quality tests, the booking proof and the benchmark |
 
 See [benchmark protocol](docs/benchmarks.md) for expected results and limitations. Browser checks run in a trusted test workspace. Use `CHROMIUM_PATH` to point to a compatible installed Chromium if necessary.
 

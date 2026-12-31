@@ -14,17 +14,19 @@
     "build": "tsc --project examples/margin/tsconfig.json",
     "demo": "npm run build && node examples/serve.mjs",
     "proof": "node skills/build-production-website/scripts/demo-booking.mjs",
+    "test:agents": "node --test tools/test-agents.mjs",
     "test:frameworks": "node skills/build-production-website/scripts/test-framework-tools.mjs",
     "test:quality": "node skills/build-production-website/scripts/test-quality.mjs",
     "benchmark": "npm run build && node tools/benchmark.mjs",
     "audit:examples": "npm run build && node tools/benchmark.mjs --audit",
-    "test": "npm run check && npm run test:frameworks && npm run test:quality && npm run proof && npm run benchmark"
+    "test": "npm run check && npm run test:agents && npm run test:frameworks && npm run test:quality && npm run proof && npm run benchmark"
   },
   "devDependencies": {
     "axe-core": "4.14.1",
     "chrome-launcher": "1.2.3",
     "lighthouse": "13.9.1",
     "playwright": "1.62.1",
+    "skills": "1.13.1",
     "typescript": "5.9.3",
     "web-vitals": "6.2.3",
     "yaml": "2.8.2"

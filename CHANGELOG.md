@@ -1,5 +1,11 @@
 # Release notes
 
+## Unreleased
+
+- Choose Codex, Claude Code or Cursor in the [installation guide](docs/install.md) or on the [website](https://imdyusuf.github.io/build-production-website/#install).
+- Install a reviewed checkout with `node tools/install.mjs "../my-site" --agent claude-code`. The original command still defaults to Codex.
+- Run `npm run test:agents` to verify both installers in temporary projects and check that existing copies are preserved.
+
 ## 0.1.0-rc.1
 
 First release candidate for the Build Production Website agent skill.
