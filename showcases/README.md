@@ -61,13 +61,46 @@ Set `CHROMIUM_PATH` to an existing compatible executable if necessary. Set `CAPT
 
 On GitHub Pages, workshop and project records use local storage and Web Locks in a modern browser. Use fictional names. Clear your demo records using cancellation and removal. Clearing site storage also erases records. Public examples share no inventory across browsers.
 
-For the local team exercise, set `EDITOR_KEY` and `VIEWER_KEY` in the shell to distinct disposable values of at least 16 characters. Keep these out of source control. From the repository root after building, use the command below.
+For the local team exercise, build the showcases first using the setup in [Run the suite](#run-the-suite). Then set `EDITOR_KEY` and `VIEWER_KEY` for the current shell session to two distinct, fictional values of at least 16 characters, and keep them out of source control.
+
+In Bash:
 
 ```sh
+export EDITOR_KEY="demo-editor-key-0001"
+export VIEWER_KEY="demo-viewer-key-0002"
 npm --prefix showcases run preview -- --service
 ```
 
-Use two browser profiles on the printed 127.0.0.1 URLs. Race for a workshop seat or sign into Cadence with different roles. The preview uses Express sessions and in-memory SQLite with a unique constraint per slot. Access keys stay local. Reservations belong to the guest session, so ending the session removes access to that reference. Restarting the server discards the database and sessions. This loopback exercise has no hosted identity service, permanent database or production session store. Keep it off the public internet.
+In Windows PowerShell:
+
+```powershell
+$env:EDITOR_KEY = "demo-editor-key-0001"
+$env:VIEWER_KEY = "demo-viewer-key-0002"
+npm --prefix showcases run preview -- --service
+```
+
+Run the preview command from the repository root. It prints three loopback URLs on `127.0.0.1:4174` (`/studio/`, `/objects/`, and `/desk/`).
+
+Stop the server with Ctrl+C, then clear both variables from the current session:
+
+In Bash:
+
+```sh
+unset EDITOR_KEY VIEWER_KEY
+```
+
+In Windows PowerShell:
+
+```powershell
+Remove-Item Env:EDITOR_KEY, Env:VIEWER_KEY
+```
+
+In Cadence (`/desk/`), enter either key in the **Local workspace key** field and select **Sign in**:
+
+- **Viewer** (`VIEWER_KEY`): shows **Viewer** under the profile and in the page header. You can inspect the overview and projects ledger, but **New project** and row **Remove** buttons are hidden, and non-GET requests to `/api/projects` are rejected with HTTP 403.
+- **Editor** (`EDITOR_KEY`): shows **Editor** under the profile and in the page header. You can add projects with **New project** and remove projects you created (the 12 built-in sample projects remain fixed).
+
+Use **Sign out** in the sidebar profile area to end the session. Use two browser profiles on the printed `127.0.0.1` URLs to race for a workshop seat or compare Cadence roles side by side. The preview uses Express sessions and in-memory SQLite with a unique constraint per slot. Access keys stay local. Reservations belong to the guest session, so ending the session removes access to that reference. Restarting the server discards the database and sessions. This loopback exercise has no hosted identity service, permanent database or production session store. Keep it off the public internet.
 
 ## Verification
 
