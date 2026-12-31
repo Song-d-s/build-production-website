@@ -1,12 +1,12 @@
 # Build Production Website
 
-[**Website**](https://build-production-website.inwardessay2048.chatgpt.site) · [**Try the booking demo**](https://build-production-website.inwardessay2048.chatgpt.site/#demo) · [Install](docs/install.md) · [Benchmarks](docs/benchmarks.md) · [Contribute](CONTRIBUTING.md) · [Release notes](CHANGELOG.md)
+[**Website**](https://imdyusuf.github.io/build-production-website/) · [**Try the booking demo**](https://imdyusuf.github.io/build-production-website/#demo) · [Install](docs/install.md) · [Benchmarks](docs/benchmarks.md) · [Contribute](CONTRIBUTING.md) · [Release notes](CHANGELOG.md)
 
 An open-source agent skill that turns a brief into a working JavaScript or TypeScript website. It guides design, implementation, browser testing and release preparation. For each critical action, it checks the outcome and tests recovery after a failure.
 
-[![Two pages display Confirmed. Only the one with a saved booking stays confirmed after a refresh.](docs/booking-proof.svg)](https://build-production-website.inwardessay2048.chatgpt.site/#demo)
+[![Two pages display Confirmed. Only the one with a saved booking stays confirmed after a refresh.](docs/booking-proof.svg)](https://imdyusuf.github.io/build-production-website/#demo)
 
-**Try it without installing anything.** In the [interactive demo](https://build-production-website.inwardessay2048.chatgpt.site/#demo), select **Simulate a failed save**, book both seats, then retry and reload. Only the second confirmation survives. The demo uses temporary storage in your browser tab.
+**Try it without installing anything.** In the [interactive demo](https://imdyusuf.github.io/build-production-website/#demo), select **Simulate a failed save**, book both seats, then retry and reload. Only the second confirmation survives. The demo uses temporary storage in your browser tab.
 
 ## Run the server test locally
 
