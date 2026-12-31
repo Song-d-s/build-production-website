@@ -55,7 +55,7 @@ node tests/run.mjs
 node tests/measure.mjs
 ```
 
-Set `CHROMIUM_PATH` to an existing compatible executable if necessary. Set `CAPTURE` to a private directory outside the repository to capture test states. The Astro language server is pinned in the showcase package because the newer checker failed to load its template converter in the test environment.
+Set `CHROMIUM_PATH` to an existing compatible executable if necessary. Set `CAPTURE` to a private directory outside the repository to capture test states. Astro 7 uses a WebAssembly converter for template checks. The development dependency on `@emnapi/runtime` keeps its runtime and core versions aligned. The SVGO overrides keep the selector parser and DOM utilities on patched versions. After updating these dependencies, run the full suite and check the installed graph with `npm audit --prefix showcases` from the repository root.
 
 ## Boundaries of the demos
 
@@ -73,13 +73,13 @@ Use two browser profiles on the printed 127.0.0.1 URLs. Race for a workshop seat
 
 The [browser tests](tests/run.mjs) exercise 390 and 1440 CSS pixels, touch emulation, reduced motion on the phone, keyboard recovery, JavaScript-disabled HTML and missing routes. They compare saved IDs to storage, check cancellation, retry a rejected write, open each detail URL and check totals after reload. The [service tests](tests/service.mjs) run in two isolated clients, including a last-seat race, owner checks, unauthorized requests, sign-out and a lost response after a database commit. The suite fails when an expected result is missing.
 
-On the local release build `c713c7e06e4f6859`, all three journeys passed at both widths. Axe reported no violations across 14 evaluated states using the WCAG A and AA tags in the test. Manual visual checks included the landing pages, the catalog detail, empty search and both failed-save dialogs.
+On the local release build `c0a4d09a3b08ccd2`, all three journeys passed at both widths. Axe reported no violations across 14 evaluated states using the WCAG A and AA tags in the test. These states include the catalog detail, empty search and both failed-save dialogs.
 
 | Local Chromium at 390 px | LCP | CLS | Interaction measured | INP |
 | --- | ---: | ---: | --- | ---: |
-| Alba Studio | 452 ms | 0.0007 | Open reservation form | 32 ms |
-| Form Archive | 412 ms | 0 | Focus search | 8 ms |
-| Cadence | 344 ms | 0 | Open project form | 72 ms |
+| Alba Studio | 516 ms | 0.0008 | Open reservation form | 40 ms |
+| Form Archive | 152 ms | 0 | Focus search | 16 ms |
+| Cadence | 308 ms | 0 | Open project form | 32 ms |
 
 These are single loopback samples using [the measurement script](tests/measure.mjs). Network speed, devices and competing processes affect results. The filter changes the URL, so the separate browser test checks its results and navigation. No field data, real-device testing, screen reader certification or cross-browser claims are implied.
 

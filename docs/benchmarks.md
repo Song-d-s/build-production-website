@@ -2,6 +2,17 @@
 
 Use the [test setup](install.md#browser-checks) first. Run the commands from the distribution root. They start their own ephemeral loopback servers, use disposable records and close them when finished. Keep test output out of public directories.
 
+## Version 1.0.0 results
+
+The local build `8f0c6d9884bf90b0` passed all six requirements with Chromium 158.0.8127.0. Each score below is the median of three mobile Lighthouse 13.9.1 loads on a local server. Run `npm run audit:examples` to repeat the experiment.
+
+| Example | Performance | Accessibility | Largest contentful paint |
+| --- | ---: | ---: | ---: |
+| Overprint Studio | 99/100 | 100/100 | 765 ms |
+| Margin | 99/100 | 100/100 | 766 ms |
+
+These scores cover two example routes in one lab environment. They cannot establish field performance or accessibility conformance. The [three TypeScript showcases](../showcases/README.md#verification) have separate tests and measurements.
+
 ## 1. Can a false confirmation pass?
 
 Run `npm run proof`. This is a deliberately controlled experiment with one faulty fixture and one working fixture.

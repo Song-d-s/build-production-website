@@ -17,7 +17,7 @@
     "@fontsource-variable/inter": "6.0.2",
     "@fontsource-variable/manrope": "6.0.0",
     "@fontsource/instrument-serif": "6.0.1",
-    "astro": "6.4.8",
+    "astro": "7.5.6",
     "express": "5.3.0",
     "express-session": "1.19.0",
     "lucide-react": "1.98.0",
@@ -27,7 +27,8 @@
     "vite": "7.3.8"
   },
   "devDependencies": {
-    "@astrojs/check": "0.9.4",
+    "@astrojs/check": "0.9.12",
+    "@emnapi/runtime": "2.0.0-beta.3",
     "@types/node": "24.19.5",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
@@ -36,6 +37,9 @@
     "typescript": "5.9.3"
   },
   "overrides": {
-    "@astrojs/language-server": "2.15.4"
+    "svgo": {
+      "css-select": "7.0.0",
+      "css-what": "8.1.0"
+    }
   }
 }

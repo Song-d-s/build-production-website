@@ -10,6 +10,8 @@ import { install } from './install.mjs'
 const root = join(import.meta.dirname, '..')
 const name = 'build-production-website'
 const source = join(root, 'skills', name)
+const { version } = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'))
+const repository = 'imdyusuf/' + name + '@v' + version
 const cli = fileURLToPath(import.meta.resolve('skills/bin/cli.mjs'))
 const local = join(root, 'tools', 'install.mjs')
 
@@ -64,7 +66,7 @@ for (const [id, folder, profile] of [
 
       if (installer === 'skills CLI') {
         const flags = ['--skill', name, '-a', id]
-        const command = ['npx', 'skills', 'add', 'imdyusuf/' + name, ...flags].join(' ')
+        const command = ['npx', 'skills', 'add', repository, ...flags].join(' ')
         for (const guide of ['README.md', 'docs/install.md']) {
           const lines = (await readFile(join(root, guide), 'utf8')).split(/\r?\n/)
           assert.ok(lines.includes(command), 'Check the ' + id + ' command in ' + guide)

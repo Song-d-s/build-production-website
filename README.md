@@ -3,37 +3,39 @@
 [![Site checks](https://github.com/imdyusuf/build-production-website/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/imdyusuf/build-production-website/actions/workflows/ci.yml)
 [![Install count on skills.sh](https://skills.sh/b/imdyusuf/build-production-website)](https://skills.sh/imdyusuf/build-production-website)
 
-[Website](https://imdyusuf.github.io/build-production-website/) · [Try the demo](https://imdyusuf.github.io/build-production-website/#demo) · [Showcases](showcases/README.md) · [Installation guide](docs/install.md) · [Benchmarks](docs/benchmarks.md) · [Contribute](CONTRIBUTING.md) · [Release notes](CHANGELOG.md)
+[Website](https://imdyusuf.github.io/build-production-website/) · [Try the demo](https://imdyusuf.github.io/build-production-website/#demo) · [Showcases](showcases/README.md) · [Installation guide](docs/install.md) · [Benchmarks](docs/benchmarks.md) · [Contribute](CONTRIBUTING.md) · [v1.0.0](https://github.com/imdyusuf/build-production-website/releases/tag/v1.0.0)
 
 Build a responsive JavaScript or TypeScript website with **Codex, Claude Code or Cursor**. This open-source frontend skill takes a brief through design, implementation and Playwright tests. It checks whether a booking survives a reload and whether a failed submission can be retried without creating a duplicate.
 
 ## Install the skill
+
+Install [v1.0.0](CHANGELOG.md#100) in your project or [download just the skill](docs/install.md#install-just-the-skill-from-a-zip). Codex and Cursor share a single copy.
 
 [Inspect the skill and audits on skills.sh](https://skills.sh/imdyusuf/build-production-website/build-production-website) or [copy a starter prompt](https://imdyusuf.github.io/build-production-website/#install). Choose one command and run it in your project with Node.js 24, npm and Git.
 
 **Codex**
 
 ```sh
-npx skills add imdyusuf/build-production-website --skill build-production-website -a codex
+npx skills add imdyusuf/build-production-website@v1.0.0 --skill build-production-website -a codex
 ```
 
 **Claude Code**
 
 ```sh
-npx skills add imdyusuf/build-production-website --skill build-production-website -a claude-code
+npx skills add imdyusuf/build-production-website@v1.0.0 --skill build-production-website -a claude-code
 ```
 
 **Cursor**
 
 ```sh
-npx skills add imdyusuf/build-production-website --skill build-production-website -a cursor
+npx skills add imdyusuf/build-production-website@v1.0.0 --skill build-production-website -a cursor
 ```
 
 Start a new chat in the same project. Mention `$build-production-website` in Codex or select `/build-production-website` in Claude Code or Cursor. Then add this brief.
 
 > Build a print workshop site in TypeScript. Show the schedule without JavaScript. Let visitors reserve a seat, recover if the class fills up and find their confirmation after refresh. Test mobile and keyboard use. Show me what still blocks launch. Do not publish.
 
-See the [installation guide](docs/install.md) for project paths, discovery checks, the pinned release and browser setup.
+See the [installation guide](docs/install.md) for project paths, discovery checks, a manual install and browser setup.
 
 ## Did the booking stick?
 

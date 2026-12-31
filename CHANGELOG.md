@@ -1,12 +1,24 @@
 # Release notes
 
-## Unreleased
+## 1.0.0
 
-- Find the [skill on skills.sh](https://skills.sh/imdyusuf/build-production-website/build-production-website) and [preview the repository from the CLI](docs/install.md#find-the-skill-on-skillssh) before installing.
-- Verify contact forms with isolated receipt counts and keep submissions out of agent instructions and reports. Separate website release permission from infrastructure access.
-- Choose Codex, Claude Code or Cursor in the [installation guide](docs/install.md) or on the [website](https://imdyusuf.github.io/build-production-website/#install).
-- Install a reviewed checkout with `node tools/install.mjs "../my-site" --agent claude-code`. The original command still defaults to Codex.
-- Run `npm run test:agents` to verify both installers in temporary projects and check that existing copies are preserved.
+Released December 31, 2026 under the MIT license.
+
+This first stable release covers the portable website skill, its project installer and the local verification tools. Start with a brief, build a JavaScript or TypeScript site, then check whether a visitor's action actually persisted and whether a failed attempt can be retried.
+
+### Highlights
+
+- [Install a specific version](docs/install.md#quick-install) in Codex, Claude Code or Cursor. The local installer keeps existing copies intact.
+- Try three [TypeScript showcases](showcases/README.md) with source, starter briefs and browser tests. Book a seat with Next.js, share a filtered Astro catalog or update a React dashboard.
+- [Verify a booking](docs/benchmarks.md) against the local server after a refresh. Exercise a failed save, a retry and two clients competing for the same seat.
+- Test contact forms using [isolated receipts](skills/build-production-website/references/journeys.md#contact-form-receipts). The receiver discards message text and the test checks the number of accepted submissions.
+- Review the [directory listing](https://skills.sh/imdyusuf/build-production-website/build-production-website) and [release boundaries](SECURITY.md#trust-boundaries). A successful test grants no permission to publish.
+
+### Compatibility and upgrade
+
+Use Node.js 24, npm and Git. Browser tests use Chromium in a trusted workspace. The included examples use synthetic data. Live integrations, deployment authorization and real-user measurements remain specific to each site.
+
+Existing installations can keep their project paths. Follow the [upgrade steps](docs/install.md#upgrade-from-the-release-candidate). The skill directory now includes version metadata. The showcase build uses Astro 7, and the development tools use YAML 2.9.1.
 
 ## 0.1.0-rc.1
 

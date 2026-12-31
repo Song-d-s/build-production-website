@@ -1,6 +1,6 @@
 {
   "name": "build-production-website",
-  "version": "0.1.0-rc.1",
+  "version": "1.0.0",
   "description": "A JavaScript and TypeScript website skill with executable checks for real visitor outcomes.",
   "private": true,
   "license": "MIT",
@@ -29,6 +29,6 @@
     "skills": "1.13.1",
     "typescript": "5.9.3",
     "web-vitals": "6.2.3",
-    "yaml": "2.8.2"
+    "yaml": "2.9.1"
   }
 }
