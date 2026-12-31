@@ -3,7 +3,7 @@
 [![Site checks](https://github.com/imdyusuf/build-production-website/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/imdyusuf/build-production-website/actions/workflows/ci.yml)
 [![Install count on skills.sh](https://skills.sh/b/imdyusuf/build-production-website)](https://skills.sh/imdyusuf/build-production-website)
 
-[Website](https://imdyusuf.github.io/build-production-website/) · [Try the demo](https://imdyusuf.github.io/build-production-website/#demo) · [Showcases](showcases/README.md) · [Installation guide](docs/install.md) · [Benchmarks](docs/benchmarks.md) · [Contribute](CONTRIBUTING.md) · [v1.0.0](https://github.com/imdyusuf/build-production-website/releases/tag/v1.0.0)
+[Website](https://imdyusuf.github.io/build-production-website/) · [Watch 27 seconds](https://imdyusuf.github.io/build-production-website/watch/) · [Try the demo](https://imdyusuf.github.io/build-production-website/#demo) · [Showcases](showcases/README.md) · [Installation guide](docs/install.md) · [Benchmarks](docs/benchmarks.md) · [Contribute](CONTRIBUTING.md) · [v1.0.0](https://github.com/imdyusuf/build-production-website/releases/tag/v1.0.0)
 
 Build a responsive JavaScript or TypeScript website with **Codex, Claude Code or Cursor**. This open-source frontend skill takes a brief through design, implementation and Playwright tests. It checks whether a booking survives a reload and whether a failed submission can be retried without creating a duplicate.
 
@@ -46,7 +46,7 @@ See the [installation guide](docs/install.md) for project paths, discovery check
   </picture>
 </a>
 
-[Try the interactive demo](https://imdyusuf.github.io/build-production-website/#demo) or [view the static comparison](docs/booking-proof.svg). The demo uses temporary storage in your tab. The test below checks a record on a local server.
+[Watch the demo and read the transcript](https://imdyusuf.github.io/build-production-website/watch/), [try it yourself](https://imdyusuf.github.io/build-production-website/#demo) or [view the static comparison](docs/booking-proof.svg). The demo uses temporary storage in your tab. The test below checks a record on a local server.
 
 ## Built with the skill
 
@@ -108,4 +108,4 @@ The skill includes a project-wide writing convention that excludes em dashes. Ke
 
 ## Contribute
 
-A small failing example with a reproducible command is especially useful. Read [Contributing](CONTRIBUTING.md), [Security](SECURITY.md), the [MIT license](LICENSE) and the [release notes](CHANGELOG.md).
+New to the project? [Browse good first issues](https://github.com/imdyusuf/build-production-website/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22). Each includes a starting file, a small change and a way to check it. A failing example with a reproducible command is especially useful. Read [Contributing](CONTRIBUTING.md), [Security](SECURITY.md), the [MIT license](LICENSE) and the [release notes](CHANGELOG.md).

@@ -2,6 +2,18 @@
 
 Start with a small example of a website behavior that the skill misses. Include what the visitor tried, what should have changed and what you observed independently. Use invented content. For vulnerabilities, follow the [private reporting guidance](SECURITY.md).
 
+## Your first change
+
+[Pick a good first issue](https://github.com/imdyusuf/build-production-website/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22). Check for an open pull request on the issue before starting. You can also propose a small example of your own.
+
+| Area | Start here | Focused check |
+| --- | --- | --- |
+| Documentation | [Showcase setup](showcases/README.md) | Follow the edited steps and run `npm run check` |
+| Framework detection | [Temporary app fixtures](skills/build-production-website/scripts/test-framework-tools.mjs) | `npm run test:frameworks` |
+| Keyboard and storage behavior | [Example journeys](tools/benchmark.mjs) | `npm run benchmark` |
+
+Fork the repository and work on a branch of your fork. Use the setup below in your clone. Open your pull request against `main` and include the relevant issue number, observed behavior and checks you ran.
+
 ## Local workflow
 
 1. Follow the [browser setup](docs/install.md#browser-checks) with Node.js 24. Keep the npm lockfile.
