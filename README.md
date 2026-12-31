@@ -1,12 +1,14 @@
 # Build Production Website
 
-An agent skill that turns a brief into a working JavaScript or TypeScript website. It covers design, implementation, browser tests and release preparation. Each critical action needs an observable result and a recovery test.
+[**Website**](https://build-production-website.inwardessay2048.chatgpt.site) · [**Try the booking demo**](https://build-production-website.inwardessay2048.chatgpt.site/#demo) · [Install](docs/install.md) · [Benchmarks](docs/benchmarks.md) · [Contribute](CONTRIBUTING.md) · [Release notes](CHANGELOG.md)
 
-![Two pages display Confirmed. Only the one with a server record stays confirmed after refresh.](docs/booking-proof.svg)
+An open-source agent skill that turns a brief into a working JavaScript or TypeScript website. It guides design, implementation, browser testing and release preparation. For each critical action, it checks the outcome and tests recovery after a failure.
 
-[Install](docs/install.md) · [Benchmarks](docs/benchmarks.md) · [Contribute](CONTRIBUTING.md) · [Release notes](CHANGELOG.md)
+[![Two pages display Confirmed. Only the one with a saved booking stays confirmed after a refresh.](docs/booking-proof.svg)](https://build-production-website.inwardessay2048.chatgpt.site/#demo)
 
-## Try the proof
+**Try it without installing anything.** In the [interactive demo](https://build-production-website.inwardessay2048.chatgpt.site/#demo), select **Simulate a failed save**, book both seats, then retry and reload. Only the second confirmation survives. The demo uses temporary storage in your browser tab.
+
+## Run the server test locally
 
 From this checkout, use Node.js 24 and npm. The demo starts two temporary local booking flows. Both pass the initial page check. One changes a label, the other creates a reservation.
 
