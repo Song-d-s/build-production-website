@@ -1,0 +1,7 @@
+node_modules/
+examples/margin/dist/
+artifacts/
+.env
+.env.*
+*.log
+.DS_Store
