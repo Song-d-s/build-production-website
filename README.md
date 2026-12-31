@@ -1,16 +1,37 @@
 # Build Production Website
 
-[**Website**](https://imdyusuf.github.io/build-production-website/) · [**Try the booking demo**](https://imdyusuf.github.io/build-production-website/#demo) · [Install](docs/install.md) · [Benchmarks](docs/benchmarks.md) · [Contribute](CONTRIBUTING.md) · [Release notes](CHANGELOG.md)
+[Website](https://imdyusuf.github.io/build-production-website/) · [Try the demo](https://imdyusuf.github.io/build-production-website/#demo) · [Installation guide](docs/install.md) · [Benchmarks](docs/benchmarks.md) · [Contribute](CONTRIBUTING.md) · [Release notes](CHANGELOG.md)
 
-An open-source agent skill that turns a brief into a working JavaScript or TypeScript website. It guides design, implementation, browser testing and release preparation. For each critical action, it checks the outcome and tests recovery after a failure.
+An open-source agent skill that takes a JavaScript or TypeScript site from a brief to a tested build. It checks whether each critical action worked and whether the visitor can recover from a failure.
 
-[![Two pages display Confirmed. Only the one with a saved booking stays confirmed after a refresh.](docs/booking-proof.svg)](https://imdyusuf.github.io/build-production-website/#demo)
+## Install the skill
 
-**Try it without installing anything.** In the [interactive demo](https://imdyusuf.github.io/build-production-website/#demo), select **Simulate a failed save**, book both seats, then retry and reload. Only the second confirmation survives. The demo uses temporary storage in your browser tab.
+Run this in your project folder with Node.js 24, npm and Git.
+
+```sh
+npx skills add imdyusuf/build-production-website --skill build-production-website -a codex
+```
+
+Start a new Codex session in that folder and try this prompt.
+
+> Use $build-production-website to build a print workshop site in TypeScript. Show the schedule without JavaScript. Let visitors reserve a seat, recover if the class fills up and find their confirmation after refresh. Test mobile and keyboard use. Show me what still blocks launch. Do not publish.
+
+See the [installation guide](docs/install.md) for the pinned release, other agents and browser test setup.
+
+## Did the booking stick?
+
+<a href="https://imdyusuf.github.io/build-production-website/#demo">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/booking-proof.svg">
+    <img src="docs/booking-demo.gif" alt="After a failed save and retry, both pages say Confirmed. Only the page with a saved record keeps the booking after reload." width="1200">
+  </picture>
+</a>
+
+[Try the interactive demo](https://imdyusuf.github.io/build-production-website/#demo) or [view the static comparison](docs/booking-proof.svg). The demo uses temporary storage in your tab. The test below checks a record on a local server.
 
 ## Run the server test locally
 
-From this checkout, use Node.js 24 and npm. The demo starts two temporary local booking flows. Both pass the initial page check. One changes a label, the other creates a reservation.
+To reproduce the test, run these commands from a clone of this repository with Node.js 24 and npm. The test starts two temporary booking sites. One changes a label and the other saves a reservation.
 
 ```sh
 npm ci --ignore-scripts
@@ -19,22 +40,6 @@ npm run proof
 ```
 
 Look for `cosmetic` with two failed scenarios and `working` with two passed scenarios. The command exits successfully only when it detects the false confirmation, accepts the real one and blocks missing tests. No external service or account is needed for the demo.
-
-## Install the skill
-
-To use it in a Codex project, run the following from this checkout. Replace the last argument with an existing site directory. The installer uses only built-in Node modules.
-
-```sh
-node tools/install.mjs ../my-site
-```
-
-The installer copies the portable [skill directory](skills/build-production-website/SKILL.md) into `.agents/skills/build-production-website/` in your project. It refuses to replace existing files. For another compatible agent, copy the complete directory to its supported skills location. See [installation and updates](docs/install.md).
-
-Open your site project and try this brief.
-
-> Use $build-production-website to build a print workshop website in TypeScript. Show the schedule without JavaScript. Let visitors reserve a real seat, recover if someone else takes it and find their confirmation after refresh. Check mobile and keyboard use. Prepare a local build and tell me what still blocks launch. Do not publish.
-
-The agent should identify who owns the reservation, build the complete flow, and check the saved record independently. If the service is missing, it should report that gap. Publishing needs explicit authorization.
 
 ## Run both examples
 
