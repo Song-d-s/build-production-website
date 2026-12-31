@@ -1,0 +1,144 @@
+---
+import Shell from '../Shell.astro'
+import { pieces, kinds, base } from '../library'
+---
+
+<Shell
+  title="Object index"
+  description="Explore six contemporary lighting, seating and vessel designs by silhouette, construction and material."
+>
+  <section class="intro">
+    <h1>
+      Object index<sup>({String(pieces.length).padStart(2, '0')})</sup>
+    </h1>
+    <p>
+      A collection of everyday objects,
+      <br />
+      seen through material and form.
+    </p>
+  </section>
+  <div class="tools" hidden>
+    <div class="filters" role="group" aria-label="Filter objects">
+      {['All', ...kinds].map((k) => (
+        <button data-kind={k} aria-pressed={k === 'All'}>
+          {k}
+        </button>
+      ))}
+    </div>
+    <label>
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <circle cx="10" cy="10" r="7" />
+        <path d="m15 15 6 6" />
+      </svg>
+      <input
+        type="search"
+        aria-label="Search objects"
+        placeholder="Search objects"
+        maxlength="60"
+      />
+    </label>
+  </div>
+  <div role="status" class="sr"></div>
+  <div class="grid">
+    {pieces.map((p, i) => (
+      <a
+        class="tile"
+        href={base + p.slug + '/'}
+        data-category={p.kind}
+        data-text={[p.title, p.kind, p.material, p.alt].join(' ').toLowerCase()}
+      >
+        <div class="photo">
+          <img
+            loading={i < 3 ? 'eager' : 'lazy'}
+            src={base + 'piece-' + i + '.webp'}
+            alt={p.alt}
+            width="508"
+            height="508"
+          />
+        </div>
+        <div class="caption">
+          <div>
+            <h2>{p.title}</h2>
+            <span>{p.material}</span>
+          </div>
+          <svg
+            class="arrow"
+            viewBox="0 0 24 24"
+            width="24"
+            height="24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            aria-hidden="true"
+          >
+            <path d="M4 20 20 4M5 4h15v15" />
+          </svg>
+        </div>
+      </a>
+    ))}
+  </div>
+  <div class="empty" hidden>
+    <h2>No matching objects</h2>
+    <p>Try another material or category.</p>
+    <button>Clear filters</button>
+  </div>
+</Shell>
+<script>
+  const search = document.querySelector('input')!
+  const buttons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-kind]'),
+  )
+  const tiles = Array.from(document.querySelectorAll<HTMLElement>('.tile'))
+  const empty = document.querySelector<HTMLElement>('.empty')!
+  function draw() {
+    const params = new URLSearchParams(location.search)
+    const kind =
+      buttons.find((b) => b.dataset.kind === params.get('kind'))?.dataset
+        .kind ?? 'All'
+    const q = (params.get('q') ?? '').slice(0, 60)
+    if (search.value !== q) search.value = q
+    for (const btn of buttons)
+      btn.setAttribute('aria-pressed', String(btn.dataset.kind === kind))
+    let count = 0
+    for (const tile of tiles) {
+      tile.hidden =
+        !(kind === 'All' || tile.dataset.category === kind) ||
+        !tile.dataset.text!.includes(q.trim().toLowerCase())
+      if (!tile.hidden) count++
+    }
+    empty.hidden = count !== 0
+    document.querySelector('[role=status]')!.textContent =
+      count + (count === 1 ? ' object' : ' objects')
+  }
+  function update(kind: string, q: string, replace = false) {
+    const url = new URL(location.pathname, location.origin)
+    if (kind !== 'All') url.searchParams.set('kind', kind)
+    if (q) url.searchParams.set('q', q)
+    if (url.href !== location.href)
+      history[replace ? 'replaceState' : 'pushState'](null, '', url)
+    draw()
+  }
+  for (const b of buttons)
+    b.onclick = () => update(b.dataset.kind!, search.value)
+  search.oninput = () =>
+    update(
+      buttons.find((b) => b.getAttribute('aria-pressed') === 'true')!.dataset
+        .kind!,
+      search.value,
+      true,
+    )
+  empty.querySelector('button')!.onclick = () => {
+    update('All', '')
+    search.focus()
+  }
+  window.addEventListener('popstate', draw)
+  window.addEventListener('pageshow', draw)
+  document.querySelector<HTMLElement>('.tools')!.hidden = false
+  draw()
+</script>

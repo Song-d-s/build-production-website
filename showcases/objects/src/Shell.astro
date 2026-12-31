@@ -1,0 +1,56 @@
+---
+import font from "@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url"
+import './catalog.css'
+import { base } from './library'
+interface Props {
+  title: string
+  description: string
+  image?: number
+}
+const { title, description, image = 0 } = Astro.props
+const canonical = new URL(Astro.url.pathname, Astro.site)
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="preload" as="font" type="font/woff2" href={font} crossorigin="anonymous" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | Form Archive</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta
+      property="og:image"
+      content={new URL(base + 'piece-' + image + '.webp', Astro.site)}
+    />
+    <link rel="icon" href={base + 'mark.svg'} />
+  </head>
+  <body>
+    <header>
+      <a href={base} class="brand">
+        <img src={base + 'mark.svg'} width="32" height="32" alt="" />
+        Form Archive
+      </a>
+      <a
+        class="link"
+        href="https://imdyusuf.github.io/build-production-website/#showcases"
+      >
+        All showcases
+      </a>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <span>Form Archive © 2027 · Concept collection</span>
+      <a
+        class="link"
+        href="https://github.com/imdyusuf/build-production-website/tree/main/showcases/objects"
+      >
+        View source
+      </a>
+    </footer>
+  </body>
+</html>

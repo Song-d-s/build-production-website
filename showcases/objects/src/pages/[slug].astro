@@ -1,0 +1,47 @@
+---
+import Shell from '../Shell.astro'
+import { base, pieces } from '../library'
+export function getStaticPaths() {
+  return pieces.map((p, i) => ({ params: { slug: p.slug }, props: { p, i } }))
+}
+const { p, i } = Astro.props
+const next = pieces[(i + 1) % pieces.length]
+---
+
+<Shell title={p.title} description={p.note} image={i}>
+  <nav>
+    <a class="link" href={base}>
+      Object index
+    </a>
+    <a class="link" href={base + next.slug + '/'}>
+      Next object
+    </a>
+  </nav>
+  <article>
+    <img
+      src={base + 'piece-' + i + '.webp'}
+      alt={p.alt}
+      width="508"
+      height="508"
+    />
+    <section>
+      <small>
+        Object 0{i + 1} / 0{pieces.length}
+      </small>
+      <h1>{p.title}</h1>
+      <p>{p.note}</p>
+      <dl>
+        {[
+          ['Category', p.kind],
+          ['Material', p.material],
+          ['W × D × H', p.size],
+        ].map(([key, value]) => (
+          <div>
+            <dt>{key}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  </article>
+</Shell>

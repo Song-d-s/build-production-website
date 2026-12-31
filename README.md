@@ -1,6 +1,6 @@
 # Build Production Website
 
-[Website](https://imdyusuf.github.io/build-production-website/) · [Try the demo](https://imdyusuf.github.io/build-production-website/#demo) · [Installation guide](docs/install.md) · [Benchmarks](docs/benchmarks.md) · [Contribute](CONTRIBUTING.md) · [Release notes](CHANGELOG.md)
+[Website](https://imdyusuf.github.io/build-production-website/) · [Try the demo](https://imdyusuf.github.io/build-production-website/#demo) · [Showcases](showcases/README.md) · [Installation guide](docs/install.md) · [Benchmarks](docs/benchmarks.md) · [Contribute](CONTRIBUTING.md) · [Release notes](CHANGELOG.md)
 
 An open-source agent skill that takes a JavaScript or TypeScript site from a brief to a tested build. It checks whether each critical action worked and whether the visitor can recover from a failure.
 
@@ -28,6 +28,16 @@ See the [installation guide](docs/install.md) for the pinned release, other agen
 </a>
 
 [Try the interactive demo](https://imdyusuf.github.io/build-production-website/#demo) or [view the static comparison](docs/booking-proof.svg). The demo uses temporary storage in your tab. The test below checks a record on a local server.
+
+## Built with the skill
+
+| [Alba Studio](https://imdyusuf.github.io/build-production-website/showcases/studio/) | [Form Archive](https://imdyusuf.github.io/build-production-website/showcases/objects/) | [Cadence](https://imdyusuf.github.io/build-production-website/showcases/desk/) |
+| --- | --- | --- |
+| [![Pottery workshop booking](showcases/screens/studio.webp)](https://imdyusuf.github.io/build-production-website/showcases/studio/) | [![Six design objects](showcases/screens/objects.webp)](https://imdyusuf.github.io/build-production-website/showcases/objects/) | [![Project budget dashboard](showcases/screens/desk.webp)](https://imdyusuf.github.io/build-production-website/showcases/desk/) |
+| Next.js + TypeScript | Astro + TypeScript | React + TypeScript |
+| Reserve and cancel a seat | Share a filtered collection | Add a project and update the charts |
+
+The public demos use fictional data and browser storage. The [showcase guide](showcases/README.md) includes the briefs, source, phone views and a local server for testing competing bookings and team permissions.
 
 ## Run the server test locally
 

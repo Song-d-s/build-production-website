@@ -1,0 +1,9 @@
+studio/.next/
+studio/out/
+studio/next-env.d.ts
+objects/.astro/
+objects/dist/
+desk/dist/
+dist/
+*.tsbuildinfo
+*.sqlite*

@@ -1,0 +1,90 @@
+# Three frontend showcases
+
+[Open the gallery](https://imdyusuf.github.io/build-production-website/#showcases) · [Back to the skill](../README.md)
+
+These are independent TypeScript sites. Each starts from a short brief and includes a way to check the visitor’s result outside the UI. The prompts below describe the builds so you can try them with the skill. The studio, objects, team and records are fictional. The images were generated for these examples.
+
+| [Alba Studio](https://imdyusuf.github.io/build-production-website/showcases/studio/) | [Form Archive](https://imdyusuf.github.io/build-production-website/showcases/objects/) | [Cadence](https://imdyusuf.github.io/build-production-website/showcases/desk/) |
+| --- | --- | --- |
+| ![Class schedule on a phone](screens/studio-phone.webp) | ![Object grid on a phone](screens/objects-phone.webp) | ![Project overview on a phone](screens/desk-phone.webp) |
+| [Desktop view](screens/studio.webp) | [Desktop view](screens/objects.webp) | [Desktop view](screens/desk.webp) |
+
+## Alba Studio
+
+[Open workshop](https://imdyusuf.github.io/build-production-website/showcases/studio/) · [Next.js page](studio/pages/index.tsx) · [Storage adapter](records.ts)
+
+> Use $build-production-website to design a warm, editorial pottery workshop for beginners in Bengaluru. Use Next.js and TypeScript. Pair a close-up of a wheel with four dated sessions. Make the schedule readable without JavaScript. Show which sessions are full. Let a visitor book the last seat, reload and find the reference, then cancel. Keep their input on failure. Prove that two people cannot take the same final seat.
+
+Choose Sunday, enter a fictional name and reserve. Reload and open **My bookings** to compare the reference. Each available date has one demo seat left. Saturday 17 April is full. Cancellation releases your seat. No payments, email or real reservations are involved.
+
+## Form Archive
+
+[Open catalog](https://imdyusuf.github.io/build-production-website/showcases/objects/) · [Astro index](objects/src/pages/index.astro) · [Object data](objects/src/library.ts) · [Detail template](objects/src/pages/[slug].astro)
+
+> Use $build-production-website to create a quiet design catalog in Astro and TypeScript. Give six objects an image, material, dimensions and a short design note. Generate a real page per object. Give filters a shareable URL and let keyboard users recover from an empty search. Test direct links, refresh and Back.
+
+Try [oak seating](https://imdyusuf.github.io/build-production-website/showcases/objects/?kind=Seating&q=oak), open Fold Chair and press Back. Change the category to Lighting and clear the empty search with the keyboard. The six entries and detail links work without JavaScript.
+
+## Cadence
+
+[Open workspace](https://imdyusuf.github.io/build-production-website/showcases/desk/) · [React application](desk/main.tsx) · [Local API](preview.mjs)
+
+> Use $build-production-website to build a React and TypeScript workspace for a design team. Show six months of budgets and project counts, a status breakdown and a searchable ledger. Base every number on the same records. Let an editor add a project, recover a failed save and retry without duplicates. Prove that viewers cannot write and that signing out revokes access.
+
+Switch the chart to **Projects**, then create a June project. Check the totals, reload and search for its name. You can remove the projects you added. Twelve example projects provide a fixed starting portfolio. The public demo is a single browser workspace. The local server below adds team sessions and editor and viewer roles.
+
+## Run the suite
+
+Use Node.js 24, npm and Git. From a fresh clone of the repository, run the following commands. The root installation provides Playwright, axe-core and the measurement tools. The second lockfile keeps the frameworks out of the skill installation.
+
+```sh
+npm ci --ignore-scripts
+npx playwright install chromium
+npm ci --prefix showcases --ignore-scripts
+npm --prefix showcases test
+npm --prefix showcases run preview
+```
+
+The preview prints the three loopback URLs. Stop it with Ctrl+C. To run just the browser checks or repeat the phone measurements against the last build, change into the showcases directory first.
+
+```sh
+cd showcases
+node tests/run.mjs
+node tests/measure.mjs
+```
+
+Set `CHROMIUM_PATH` to an existing compatible executable if necessary. Set `CAPTURE` to a private directory outside the repository to capture test states. The Astro language server is pinned in the showcase package because the newer checker failed to load its template converter in the test environment.
+
+## Boundaries of the demos
+
+On GitHub Pages, workshop and project records use local storage and Web Locks in a modern browser. Use fictional names. Clear your demo records using cancellation and removal. Clearing site storage also erases records. Public examples share no inventory across browsers.
+
+For the local team exercise, set `EDITOR_KEY` and `VIEWER_KEY` in the shell to distinct disposable values of at least 16 characters. Keep these out of source control. From the repository root after building, use the command below.
+
+```sh
+npm --prefix showcases run preview -- --service
+```
+
+Use two browser profiles on the printed 127.0.0.1 URLs. Race for a workshop seat or sign into Cadence with different roles. The preview uses Express sessions and in-memory SQLite with a unique constraint per slot. Access keys stay local. Reservations belong to the guest session, so ending the session removes access to that reference. Restarting the server discards the database and sessions. This loopback exercise has no hosted identity service, permanent database or production session store. Keep it off the public internet.
+
+## Verification
+
+The [browser tests](tests/run.mjs) exercise 390 and 1440 CSS pixels, touch emulation, reduced motion on the phone, keyboard recovery, JavaScript-disabled HTML and missing routes. They compare saved IDs to storage, check cancellation, retry a rejected write, open each detail URL and check totals after reload. The [service tests](tests/service.mjs) run in two isolated clients, including a last-seat race, owner checks, unauthorized requests, sign-out and a lost response after a database commit. The suite fails when an expected result is missing.
+
+On the local release build `c713c7e06e4f6859`, all three journeys passed at both widths. Axe reported no violations across 14 evaluated states using the WCAG A and AA tags in the test. Manual visual checks included the landing pages, the catalog detail, empty search and both failed-save dialogs.
+
+| Local Chromium at 390 px | LCP | CLS | Interaction measured | INP |
+| --- | ---: | ---: | --- | ---: |
+| Alba Studio | 452 ms | 0.0007 | Open reservation form | 32 ms |
+| Form Archive | 412 ms | 0 | Focus search | 8 ms |
+| Cadence | 344 ms | 0 | Open project form | 72 ms |
+
+These are single loopback samples using [the measurement script](tests/measure.mjs). Network speed, devices and competing processes affect results. The filter changes the URL, so the separate browser test checks its results and navigation. No field data, real-device testing, screen reader certification or cross-browser claims are implied.
+
+Each build checks per-site ceilings of 220 KB for compressed external JavaScript, 20 KB for compressed external CSS, 60 KB for compressed HTML across all routes and 160 KB per WebP image. Astro includes its small script and styles in the HTML. The printed build identifier covers route files and browser assets. Generated filenames can change between builds.
+
+## Publish and roll back
+
+Run the suite before publishing. Copy only the contents of `dist/build-production-website/showcases/` from this package to the `showcases/` directory on the GitHub Pages branch. Preserve the root `.nojekyll`, existing website and project path. The build emits font and dependency notices in `licenses.txt`. Keep those notices with the export. Refresh the gallery thumbnails when the design changes.
+
+Check all three links from the gallery, a catalog detail URL and an unknown path. To roll back, revert the corresponding Pages commit and verify the previous gallery. Revert the matching source commit separately if needed. The service, tests, environment variables and test records stay outside the public export.

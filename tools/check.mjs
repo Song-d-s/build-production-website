@@ -9,7 +9,7 @@ import { install } from './install.mjs'
 const root = process.cwd()
 const skill = join(root, 'skills', 'build-production-website')
 const text = (path) => readFile(path, 'utf8')
-const skipped = new Set(['node_modules', '.git', 'artifacts', 'dist'])
+const skipped = new Set(['node_modules', '.git', 'artifacts', 'dist', '.next', '.astro', 'out'])
 async function files(dir) {
   const paths = []
   for (const entry of await readdir(dir, { withFileTypes: true })) {

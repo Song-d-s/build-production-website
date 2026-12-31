@@ -25,6 +25,8 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npx playwright install --with-deps chromium
       - run: npm test
+      - run: npm ci --prefix showcases --ignore-scripts
+      - run: npm --prefix showcases test
       - name: Run the optional mobile audit on manual builds
         if: github.event_name == 'workflow_dispatch'
         run: npm run audit:examples
